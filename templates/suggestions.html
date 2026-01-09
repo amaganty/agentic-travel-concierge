@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="flex flex-col gap-6">
+  <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h1 class="text-2xl font-semibold tracking-tight">Suggestions</h1>
+        <p class="mt-1 text-sm text-slate-400">
+          Request ID: <span class="font-mono text-slate-200">{{ request_id }}</span>
+        </p>
+      </div>
+      <div class="flex gap-2">
+        <a class="btn-secondary" href="/">New trip</a>
+        <a class="btn-secondary" href="/status">View status</a>
+      </div>
+    </div>
+
+    {% if items and items|length > 0 %}
+      <div class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+        {% for s in items %}
+          <div class="card">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-sm text-slate-400">Rank #{{ s.rank }} • {{ s.kind|upper }}</div>
+                <div class="mt-1 text-base font-semibold">{{ s.summary }}</div>
+              </div>
+              <div class="badge">{{ s.provider }}</div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-2 gap-3 text-sm">
+              <div class="kpi">
+                <div class="kpi-label">Total Price</div>
+                <div class="kpi-value">{{ s.currency }} {{ "%.2f"|format(s.total_price) }}</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Score</div>
+                <div class="kpi-value">{{ "%.4f"|format(s.score) }}</div>
+              </div>
+              <div class="kpi col-span-2">
+                <div class="kpi-label">Source timestamp</div>
+                <div class="kpi-value font-mono text-xs">{{ s.source_ts }}</div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <a class="link" href="{{ s.deep_link }}" target="_blank" rel="noreferrer">Open deep link</a>
+
+              <form method="post" action="/request-booking" class="flex items-center gap-2">
+                <input type="hidden" name="request_id" value="{{ request_id }}" />
+                <input type="hidden" name="suggestion_id" value="{{ s.suggestion_id }}" />
+                <button class="btn-primary" type="submit">Request booking (HITL)</button>
+              </form>
+            </div>
+
+            <details class="mt-4">
+              <summary class="cursor-pointer text-xs text-slate-400 hover:text-slate-200">Show raw payload</summary>
+              <pre class="mt-2 pre">{{ s.raw_json | tojson(indent=2) }}</pre>
+            </details>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="mt-6 rounded-xl border border-white/10 bg-black/20 p-6 text-sm text-slate-300">
+        No suggestions found. Return to <a class="link" href="/">Intake</a> and try again.
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

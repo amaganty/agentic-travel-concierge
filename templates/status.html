@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Status • Travel Concierge{% endblock %}
+
+{% block content %}
+<section class="card">
+  <div class="card-head">
+    <div>
+      <h1 class="h1">System status</h1>
+      <p class="muted">Latest persisted state from DuckDB.</p>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" onclick="window.location.reload()">Refresh</button>
+      <a class="btn" href="/docs" target="_blank" rel="noreferrer">Open API</a>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="metric">
+      <div class="metric-label">Database</div>
+      <div class="metric-value">{{ duckdb_path }}</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">UTC</div>
+      <div class="metric-value">{{ ts_utc }}</div>
+    </div>
+  </div>
+
+  <div class="subhead">Audit payload</div>
+  <pre class="code">{{ status_json }}</pre>
+</section>
+{% endblock %}
+{% if status.mcp_health %}
+  <div class="mt-6 rounded-xl border border-white/10 bg-white/5 p-4">
+    <div class="text-sm font-semibold mb-2">MCP Health</div>
+    <ul class="text-sm text-slate-300 space-y-1">
+      {% for k, v in status.mcp_health.checks.items() %}
+        <li>
+          <span class="font-mono">{{ k }}</span> :
+          <span class="{{ 'text-green-400' if v == 'ok' else 'text-red-400' }}">{{ v }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}

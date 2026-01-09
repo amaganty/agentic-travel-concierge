@@ -1,0 +1,102 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Agentic Travel Concierge</title>
+    <link rel="stylesheet" href="/static/app.css" />
+    <link rel="stylesheet" href="/static/agent.css" />
+  </head>
+  <body class="agent-body">
+    <div class="agent-shell">
+      <header class="agent-topbar">
+        <div class="agent-brand">Agentic Travel Concierge</div>
+        <div class="agent-pill">Local LLM Intake · Minimal Questions</div>
+      </header>
+
+      <main class="agent-hero">
+        <h1 class="agent-title">What can I help you with?</h1>
+        <div class="agent-subtitle">
+          Tell me the destination, how many days, and whether you want flights only or a package.
+          Nothing else is required at this stage.
+        </div>
+
+        {% if follow_up_question %}
+          <div class="agent-notice">
+            <strong>Follow-up:</strong> {{ follow_up_question }}
+          </div>
+        {% endif %}
+
+        {% if error %}
+          <div class="agent-notice agent-notice-warn">
+            <strong>Note:</strong> {{ error }}
+          </div>
+        {% endif %}
+
+        <form class="agent-form" method="post" action="/agent-intake" id="agentForm">
+          <div class="agent-inputwrap">
+            <textarea
+              class="agent-textarea"
+              name="message"
+              id="agentMessage"
+              rows="6"
+              placeholder="Examples: Bali 5 days package · Tokyo 7 days flights only"
+            >{{ message or "" }}</textarea>
+          </div>
+
+          <div class="agent-actions">
+            <div class="agent-leftactions">
+              <button class="agent-btn agent-btn-primary" type="submit" id="agentSubmit">
+                Continue
+              </button>
+              <a class="agent-btn" href="/">Use classic form</a>
+              <span class="agent-loading" id="agentLoading">Thinking…</span>
+            </div>
+            <div class="agent-hint">Tip: short inputs work (e.g., “Bali 5 days package”).</div>
+          </div>
+
+          <div class="agent-chips" aria-label="Example prompts">
+            <button class="agent-chip" type="button" data-chip="Bali 5 days package">Bali 5 days package</button>
+            <button class="agent-chip" type="button" data-chip="Tokyo 7 days flights only">Tokyo 7 days flights only</button>
+            <button class="agent-chip" type="button" data-chip="Paris 4 days package">Paris 4 days package</button>
+            <button class="agent-chip" type="button" data-chip="Singapore 3 days flights only">Singapore 3 days flights only</button>
+          </div>
+        </form>
+
+        {% if debug and debug_json %}
+          <hr />
+          <h3>Debug</h3>
+          <pre style="white-space: pre-wrap;">{{ debug_json }}</pre>
+        {% endif %}
+      </main>
+
+      <footer class="agent-footer">
+        Guardrails: destination · days · flights/package only. Activity planning remains post-booking.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        const form = document.getElementById("agentForm");
+        const msg = document.getElementById("agentMessage");
+        const loading = document.getElementById("agentLoading");
+        const submit = document.getElementById("agentSubmit");
+
+        // Chips
+        document.querySelectorAll("[data-chip]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            msg.value = btn.getAttribute("data-chip") || "";
+            msg.focus();
+          });
+        });
+
+        // Basic loading state
+        if (form) {
+          form.addEventListener("submit", () => {
+            if (submit) submit.disabled = true;
+            if (loading) loading.style.display = "inline";
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

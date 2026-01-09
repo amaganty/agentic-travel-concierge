@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+  <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight">Booking Details</h1>
+      <p class="mt-1 text-sm text-slate-400">Booking confirmed.</p>
+    </div>
+    <div class="badge">{{ booking.status or "CONFIRMED" }}</div>
+  </div>
+
+  <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <div class="kpi">
+      <div class="kpi-label">Booking ID</div>
+      <div class="kpi-value font-mono text-sm">{{ booking.booking_id }}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Request ID</div>
+      <div class="kpi-value font-mono text-sm">{{ booking.request_id }}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Suggestion ID</div>
+      <div class="kpi-value font-mono text-sm">{{ booking.suggestion_id }}</div>
+    </div>
+  </div>
+
+  <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+    <a class="btn-secondary" href="/status">View status</a>
+
+    <form method="post" action="/generate-itinerary" class="flex items-center gap-2">
+      <input type="hidden" name="booking_id" value="{{ booking.booking_id }}" />
+      <button class="btn-primary" type="submit">Generate itinerary</button>
+    </form>
+  </div>
+
+  <details class="mt-6">
+    <summary class="cursor-pointer text-xs text-slate-400 hover:text-slate-200">Show details</summary>
+    <pre class="mt-2 pre">{{ booking | tojson(indent=2) }}</pre>
+  </details>
+</div>
+
+{% endblock %}

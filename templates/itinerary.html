@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+  <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight">Itinerary</h1>
+      <p class="mt-1 text-sm text-slate-400">
+        Destination: {{ itinerary.destination_city }} • Days: {{ itinerary.days }} • Source: {{ itinerary.source }}
+      </p>
+    </div>
+    <div class="badge">ITINERARY_READY</div>
+  </div>
+
+  {% set days_plan = itinerary.days_plan or [] %}
+
+  {% if days_plan and days_plan|length > 0 %}
+    <div class="mt-6 grid grid-cols-1 gap-4">
+      {% for day in days_plan %}
+        <div class="card">
+          <div class="flex items-center justify-between gap-3">
+            <div class="text-sm font-semibold">Day {{ day.day }}</div>
+            <div class="text-xs text-slate-400">{{ itinerary.created_ts_utc }}</div>
+          </div>
+
+          <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <!-- Morning -->
+            <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+              <div class="text-xs font-semibold text-slate-200">Morning</div>
+              <ul class="mt-2 space-y-2 text-sm text-slate-200">
+                {% for opt in (day.morning or []) %}
+                  <li class="flex gap-2">
+                    <span class="text-slate-500">•</span>
+                    <span>
+                      {% if opt is string %}
+                        {{ opt }}
+                      {% else %}
+                        {{ opt.title }}
+                      {% endif %}
+                    </span>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+
+            <!-- Afternoon -->
+            <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+              <div class="text-xs font-semibold text-slate-200">Afternoon</div>
+              <ul class="mt-2 space-y-2 text-sm text-slate-200">
+                {% for opt in (day.afternoon or []) %}
+                  <li class="flex gap-2">
+                    <span class="text-slate-500">•</span>
+                    <span>
+                      {% if opt is string %}
+                        {{ opt }}
+                      {% else %}
+                        {{ opt.title }}
+                      {% endif %}
+                    </span>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+
+            <!-- Evening -->
+            <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+              <div class="text-xs font-semibold text-slate-200">Evening</div>
+              <ul class="mt-2 space-y-2 text-sm text-slate-200">
+                {% for opt in (day.evening or []) %}
+                  <li class="flex gap-2">
+                    <span class="text-slate-500">•</span>
+                    <span>
+                      {% if opt is string %}
+                        {{ opt }}
+                      {% else %}
+                        {{ opt.title }}
+                      {% endif %}
+                    </span>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="mt-6 rounded-xl border border-white/10 bg-black/20 p-6 text-sm text-slate-300">
+      No itinerary found yet. Please generate an itinerary from the Booking page.
+    </div>
+  {% endif %}
+
+  <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+    <a class="btn-secondary" href="/status">View status</a>
+  </div>
+
+  <details class="mt-6">
+    <summary class="cursor-pointer text-xs text-slate-400 hover:text-slate-200">Show raw itinerary payload</summary>
+    <pre class="mt-2 pre">{{ itinerary | tojson(indent=2) }}</pre>
+  </details>
+</div>
+
+{% endblock %}

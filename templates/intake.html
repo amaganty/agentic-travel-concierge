@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Intake • Travel Concierge{% endblock %}
+
+{% block content %}
+<section class="grid">
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h1 class="h1">Trip intake</h1>
+        <p class="muted">Minimum questions: destination, duration, and flights/package.</p>
+      </div>
+      <div class="pill">Step 1</div>
+    </div>
+
+    <form class="form" method="post" action="/trip">
+      <label class="label">Destination city</label>
+      <input class="input" name="destination_city" placeholder="Tokyo" required />
+
+      <div class="row">
+        <div>
+          <label class="label">Days</label>
+          <input class="input" type="number" name="days" min="1" max="30" value="5" required />
+        </div>
+        <div>
+          <label class="label">Mode</label>
+          <select class="select" name="mode" required>
+            <option value="flights_only">Flights only</option>
+            <option value="package">Package (flight + hotel)</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" type="submit">
+        Generate suggestions
+      </button>
+
+      <p class="hint">
+        This triggers a stored trip request and generates suggestion options (currently stub provider unless APIs are wired).
+      </p>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 class="h2">What happens next</h2>
+        <p class="muted">Audit-friendly flow with explicit approval.</p>
+      </div>
+      <div class="pill">HITL</div>
+    </div>
+
+    <ol class="steps">
+      <li><span class="step-dot"></span> Trip request stored in DuckDB</li>
+      <li><span class="step-dot"></span> Suggestions generated + stored</li>
+      <li><span class="step-dot"></span> User picks an option → request booking</li>
+      <li><span class="step-dot"></span> Human approval required</li>
+      <li><span class="step-dot"></span> Dummy booking created + itinerary generated</li>
+    </ol>
+
+    <div class="callout">
+      <div class="callout-title">Note</div>
+      <div class="callout-body">No monitoring, no alerts, no payments. Dummy bookings only.</div>
+    </div>
+  </div>
+</section>
+{% endblock %}
