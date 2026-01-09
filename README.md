@@ -56,30 +56,6 @@ Each MCP server runs as a standalone stdio process and is invoked on demand.
 
 ---
 
-## Project Structure
-
-src/travel_concierge/
-├── core/
-│ ├── workflow.py # Orchestration logic
-│ └── models.py # Domain models
-├── db/
-│ └── duckdb_store.py # DuckDB abstraction
-├── mcp/
-│ ├── geo_server.py
-│ ├── places_server.py
-│ ├── weather_server.py
-│ ├── stub_server.py
-│ └── stdio_client.py
-├── web/
-│ └── app.py # FastAPI app
-templates/
-static/
-outputs/
-
-markdown
-Copy code
-
----
 
 ## Workflow Lifecycle
 
